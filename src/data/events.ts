@@ -7,8 +7,8 @@
 // Tip: don't put commas inside a part (write £1000, not £1,000), because commas split the line up.
 
 export const events = [
-  "Warwick Women in Economics: Soft Skills Series: Interview and HireVue workshop, 23rd Nov, FAB 5.03",
-  "Warwick Economics Society: Mentorship Scheme: Applications open",
-  "Warwick Finance Society: Sell Side Conference at The Shard on 2nd Dec, 29th Nov, Applications close",
+  "Warwick Finance Society: LinkedIn Photoshoot, 3rd Dec, FAB",
+  "Warwick Consulting Society: How to Ace an Assessment Centre, 3rd Dec, Social Sciences, runs 3rd–4th Dec",
+  "Warwick Women in Economics: Group Project Help Session, 4th Dec, OC",
   "Warwick Finance Society: Restructuring Competition, 10th Jan, Registration deadline, £1000 prize",
 ];

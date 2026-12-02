@@ -87,4 +87,76 @@ export const quizzes = [
       },
     ],
   },
+  {
+    issue: 3,
+    title: "Who's really paying?",
+    questions: [
+      {
+        q: "In the Thames Water rescue plan, who loses the most?",
+        options: [
+          "Senior (Class A) lenders",
+          "Junior (Class B) lenders",
+          "The original shareholders",
+          "Ofwat",
+        ],
+        answer: 2,
+        why: "Shareholders sit at the bottom of the capital structure, so they're wiped out first. Class B lenders lose everything they're owed, and senior lenders take a 40% haircut in exchange for ownership.",
+      },
+      {
+        q: "Why would Thames Water's senior lenders accept writing off 40% of what they're owed?",
+        options: [
+          "The law forces them to",
+          "Special administration could leave them with even less, years later",
+          "They're paid back by the government instead",
+          "A haircut increases their interest payments",
+        ],
+        answer: 1,
+        why: "A certain loss now beats an uncertain, bigger one later. In return, the lenders end up owning the company.",
+      },
+      {
+        q: "Around three-quarters of Revolut's revenue comes from fees rather than interest. What does that make it most sensitive to?",
+        options: [
+          "Interest rate cuts",
+          "How much customers spend, travel and trade",
+          "The price of its shares",
+          "UK banking regulation only",
+        ],
+        answer: 1,
+        why: "Fee income comes from activity: card taps, currency swaps, trading and paid plans. When money is tight, people do less of all of it.",
+      },
+      {
+        q: "Monzo earns heavily from the balances in customer accounts and from lending. What happens to that income if interest rates fall?",
+        options: [
+          "It rises, because people borrow more",
+          "It stays the same",
+          "It shrinks, because the bank earns less on deposits",
+          "It moves to fee income automatically",
+        ],
+        answer: 2,
+        why: "A bank earns the gap between what it pays on deposits and what it earns by lending or holding them. Lower rates squeeze that gap.",
+      },
+      {
+        q: "Paramount paid Warner Bros. Discovery shareholders about $31 a share in cash. Why is a cash deal seen as a stronger signal than an all-stock deal?",
+        options: [
+          "Cash deals are always cheaper",
+          "The buyer commits real money and takes all the risk",
+          "Cash deals don't need regulatory approval",
+          "Sellers keep a share of future gains",
+        ],
+        answer: 1,
+        why: "Paying cash shows conviction. In an all-stock deal the seller's investors become shareholders, so the risk is shared.",
+      },
+      {
+        q: "SpaceX's $250bn purchase of xAI was the largest deal ever recorded. What makes that figure harder to rely on than Paramount's $110bn?",
+        options: [
+          "It was paid in euros",
+          "It was blocked by regulators",
+          "It was all-stock, between companies with the same owner, and the price wasn't published",
+          "It hasn't completed yet",
+        ],
+        answer: 2,
+        why: "No cash changed hands, Musk sat on both sides and the value came from reports. A disclosed cash price is much easier to verify.",
+      },
+    ],
+  },
 ];

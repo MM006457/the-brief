@@ -55,4 +55,39 @@ export const glossary = [
     definition:
       "When a national law overrides state or local laws on the same subject. In the US AI debate, it would stop individual states writing their own AI rules.",
   },
+  {
+    term: "Haircut",
+    definition:
+      "When lenders agree to accept less than they're owed. Thames Water's senior lenders proposed a 40% haircut in exchange for owning the company.",
+  },
+  {
+    term: "Gearing",
+    definition:
+      "The share of a company funded by borrowing rather than shareholders' money. High gearing means more profit goes on interest; Thames Water's plan would cut it from about 86% to 52%.",
+  },
+  {
+    term: "Capital structure",
+    definition:
+      "The mix of debt and equity funding a company, and the order in which each gets paid if it fails: senior lenders first, then junior lenders, then shareholders last.",
+  },
+  {
+    term: "Special administration",
+    definition:
+      "A form of insolvency for essential services like water or energy, where a government-appointed administrator keeps the company running while its future is decided.",
+  },
+  {
+    term: "Interchange fee",
+    definition:
+      "A small fee a shop's bank pays to the card issuer's bank each time you pay by card. It's one of the ways free banking apps like Revolut and Monzo make money.",
+  },
+  {
+    term: "Net interest margin",
+    definition:
+      "The gap between what a bank earns on loans and investments and what it pays out on deposits. It shrinks when interest rates fall.",
+  },
+  {
+    term: "All-stock deal",
+    definition:
+      "A takeover paid for with the buyer's shares instead of cash, so the seller's investors share in the risk. SpaceX's purchase of xAI was all-stock.",
+  },
 ];
