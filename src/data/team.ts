@@ -10,7 +10,7 @@ export const team = [
     name: "Misha Mody",
     role: "Co-founder · Editorial, design & build",
     photo: "misha.jpg",
-    writes: "Markets & Macro, The Deal Desk",
+    writes: "Tech Pulse, The Deal Desk",
     links: [
       { label: "LinkedIn", url: "" }, // paste your LinkedIn URL between the quotes
       { label: "GitHub", url: "https://github.com/MM006457" },
@@ -20,7 +20,7 @@ export const team = [
     name: "Nehir Yetis",
     role: "Co-founder · Events, partnerships & growth",
     photo: "nehir.jpg",
-    writes: "Events & Deadlines, Career Corner",
+    writes: "Markets & Macro, Career Corner",
     links: [
       { label: "LinkedIn", url: "" },
     ],
