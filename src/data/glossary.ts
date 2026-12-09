@@ -90,4 +90,34 @@ export const glossary = [
     definition:
       "A takeover paid for with the buyer's shares instead of cash, so the seller's investors share in the risk. SpaceX's purchase of xAI was all-stock.",
   },
+  {
+    term: "Bank Rate",
+    definition:
+      "The Bank of England's main interest rate, which sets the cost of borrowing across the UK economy. It rose to 4% in November 2026, the Bank's first increase since 2023.",
+  },
+  {
+    term: "Core inflation",
+    definition:
+      "Inflation with volatile items like energy, food, alcohol and tobacco stripped out. It shows whether price rises are spreading across the economy or driven by one-off shocks like fuel.",
+  },
+  {
+    term: "Stablecoin",
+    definition:
+      "A cryptocurrency pegged 1:1 to a real currency, such as the dollar or pound, and backed by cash and government bonds. The Bank of England plans to let regulated sterling stablecoins launch in 2027.",
+  },
+  {
+    term: "Secondary sale",
+    definition:
+      "When investors buy shares from an existing owner, so the money goes to the seller rather than the company. Bezos's group bought 38% of Liverpool this way, so the £2bn went to Fenway Sports Group.",
+  },
+  {
+    term: "Primary sale",
+    definition:
+      "When a company issues brand-new shares and keeps the money raised. Unlike a secondary sale, the cash goes into the business itself.",
+  },
+  {
+    term: "Minority stake",
+    definition:
+      "Owning less than half of a company, so you share in its value but don't control decisions. Deals often add an option to buy control later.",
+  },
 ];
