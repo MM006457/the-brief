@@ -4,6 +4,7 @@
    it adds class="xmas" to the page from 1 to 26 December (UK time)
    and switches itself off on 27 December. Nothing to undo.
    Preview any time with ?xmas=on, or hide it with ?xmas=off.
+   Snow is OFF by default: readers switch it on with the Snow button in the nav.
    ========================================================== */
 
 html.xmas {
@@ -44,7 +45,7 @@ html.xmas .xmas-ribbon b { color: var(--band-accent); font-weight: 600; }
 
 /* Gentle snowfall: decoration only, ignores clicks, off for reduced motion */
 .snow { display: none; }
-html.xmas .snow {
+html.xmas.snow-on .snow {
   display: block;
   position: fixed;
   inset: 0;
@@ -70,5 +71,45 @@ html.xmas .snow i {
   100% { transform: translate3d(-6px, 104vh, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.xmas .snow { display: none; }
+  html.xmas.snow-on .snow { display: none; }
+}
+
+/* Snow on/off button in the nav, next to Light/Dark. Only shown at Christmas. */
+.snow-toggle { display: none; }
+html.xmas .snow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 13px/1 var(--f-body);
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+html.xmas .snow-toggle:hover { color: var(--ink); border-color: var(--muted); }
+html.xmas .snow-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+@media (max-width: 400px) {
+  html.xmas .snow-toggle { padding: 10px; }
+  html.xmas .snow-toggle #snow-l { display: none; }
+}
+/* Hide the button for people whose device asks for reduced motion: snow never runs for them anyway */
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .snow-toggle { display: none; }
+}
+
+/* Keep the logo on one line on small phones now the nav has an extra button */
+nav.top .logo { white-space: nowrap; }
+@media (max-width: 440px) {
+  html.xmas nav.top .row { gap: 10px; }
+}
+@media (max-width: 360px) {
+  html.xmas nav.top .logo { font-size: 22px; }
+  html.xmas nav.top .btn { padding-inline: 12px; font-size: 14px; }
+  html.xmas nav.top .row { gap: 8px; }
 }

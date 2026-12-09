@@ -12,6 +12,7 @@ const { current = "home" } = Astro.props;
       <a href="/#ask">Ask us</a>
       <a href="/about/" aria-current={current === "about" ? "page" : undefined}>About</a>
     </div>
+    <button class="snow-toggle" id="snow-toggle" type="button" aria-pressed="false" aria-label="Snow"><span aria-hidden="true">❄</span><span id="snow-l">Snow</span></button>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme"><span id="theme-l">Dark</span></button>
     <a class="btn" href="/#signup">Subscribe</a>
   </div>
@@ -28,6 +29,22 @@ const { current = "home" } = Astro.props;
     root.dataset.theme = isDark() ? "light" : "dark";
     sync();
     try { localStorage.setItem("brief-theme", root.dataset.theme); } catch (e) {}
+  });
+
+  // Snow toggle (Christmas only). Off by default; the choice is remembered like light/dark mode.
+  const snowBtn = document.getElementById("snow-toggle")!;
+  const syncSnow = () => {
+    const on = root.classList.contains("snow-on");
+    snowBtn.setAttribute("aria-pressed", String(on));
+    snowBtn.title = on ? "Turn snow off" : "Turn snow on";
+  };
+  syncSnow();
+  snowBtn.addEventListener("click", () => {
+    const on = !root.classList.contains("snow-on");
+    root.classList.toggle("snow-on", on);
+    try { localStorage.setItem("brief-snow", on ? "on" : "off"); } catch (e) {}
+    syncSnow();
+    if (on && (window as any).briefFlurry) (window as any).briefFlurry();
   });
 </script>
 

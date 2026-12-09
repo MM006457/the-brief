@@ -45,6 +45,7 @@ const fullTitle = title ? `${title} · The Brief` : "The Brief";
         const force = new URLSearchParams(location.search).get("xmas");
         if (force === "on" || (force !== "off" && m === 12 && d <= 26)) document.documentElement.classList.add("xmas");
       } catch (e) {}
+      try { if (localStorage.getItem("brief-snow") === "on") document.documentElement.classList.add("snow-on"); } catch (e) {}
       try {
         const t = localStorage.getItem("brief-theme");
         if (t) document.documentElement.dataset.theme = t;
@@ -64,14 +65,18 @@ const fullTitle = title ? `${title} · The Brief` : "The Brief";
       <slot />
     </main>
     <Footer />
-    <!-- Christmas snow flurry: once per visit, only while the Christmas theme is on.
+    <!-- Christmas snow flurry: only while the Christmas theme is on AND the reader has switched snow on.
          A heavy flurry on opening that thins out into the gentle background snow. -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
         if (!root.classList.contains("xmas")) return;
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        try { if (sessionStorage.getItem("brief-flurry")) return; sessionStorage.setItem("brief-flurry", "1"); } catch (e) {}
+        let running = false;
+        // Plays the flurry. Runs once per visit if snow is on, and again whenever someone switches snow on.
+        window.briefFlurry = () => {
+        if (running) return; running = true;
+        try { sessionStorage.setItem("brief-flurry", "1"); } catch (e) {}
         const c = document.createElement("canvas");
         c.setAttribute("aria-hidden", "true");
         c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60";
@@ -126,10 +131,14 @@ const fullTitle = title ? `${title} · The Brief` : "The Brief";
             else { ctx.beginPath(); ctx.arc(0, 0, f.r, 0, Math.PI * 2); ctx.fill(); }
             ctx.restore();
           }
-          if (age < 5000) requestAnimationFrame(tick);
-          else { removeEventListener("resize", size); c.remove(); }
+          if (age < 5000 && root.classList.contains("snow-on")) requestAnimationFrame(tick);
+          else { removeEventListener("resize", size); c.remove(); running = false; }
         };
         requestAnimationFrame(tick);
+        };
+        if (!root.classList.contains("snow-on")) return;
+        try { if (sessionStorage.getItem("brief-flurry")) return; } catch (e) {}
+        window.briefFlurry();
       })();
     </script>
     <script>
