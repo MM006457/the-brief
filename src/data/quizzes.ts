@@ -159,4 +159,65 @@ export const quizzes = [
       },
     ],
   },
+  {
+    issue: 4,
+    title: "The twelve days of Briefmas",
+    questions: [
+      {
+        q: "🎄 On the first day of Briefmas, markets priced about 80% for a December rate hike. What did 64 of 65 economists in a Reuters poll expect instead?",
+        options: [
+          "A rate cut before Christmas",
+          "A hold in December and a hike in February 2027",
+          "Two hikes in a row",
+          "The Bank to stop meeting until spring",
+        ],
+        answer: 1,
+        why: "Traders bet the Bank strikes before Christmas; economists think it waits until February. One side is about to be wrong.",
+      },
+      {
+        q: "⛽ Headline inflation hit 3.6%, but core inflation stayed at 2.8%. What does that gap tell the Bank of England?",
+        options: [
+          "Prices are rising evenly across the economy",
+          "The pressure is mostly from volatile items like fuel",
+          "Wages are falling",
+          "The Bank has already won the fight against inflation",
+        ],
+        answer: 1,
+        why: "Core inflation strips out volatile items like fuel and food. A calm core suggests a fuel shock rather than prices rising everywhere, which is the case for patience.",
+      },
+      {
+        q: "🎁 You swap £100 for 100 stablecoins. The issuer puts your £100 into government bonds. Who keeps the interest?",
+        options: [
+          "You do",
+          "The Bank of England",
+          "The issuer",
+          "Nobody: the bonds pay no interest",
+        ],
+        answer: 2,
+        why: "That's the stablecoin business model, and the Bank's rules ban issuers from paying holders interest. It's a bank's model without being a bank.",
+      },
+      {
+        q: "🏦 Why does the Bank of England worry about people moving savings into stablecoins?",
+        options: [
+          "Banks would have fewer deposits to lend out as mortgages and loans",
+          "Stablecoins are illegal in the UK",
+          "It would push the pound up too fast",
+          "It would stop people using cards",
+        ],
+        answer: 0,
+        why: "Deposits fund lending. Every pound that leaves a bank for a stablecoin is a pound that can't fund a mortgage or a business loan.",
+      },
+      {
+        q: "⚽ Bezos's group paid about £2bn for 38% of Liverpool, bought from its existing owners. Where does the £2bn go?",
+        options: [
+          "Into Liverpool's transfer budget",
+          "To Fenway Sports Group, the selling owner",
+          "To the Premier League",
+          "To the Independent Football Regulator",
+        ],
+        answer: 1,
+        why: "It's a secondary sale: the money goes to whoever sells the shares. Only a primary sale of new shares would put cash into the club itself.",
+      },
+    ],
+  },
 ];

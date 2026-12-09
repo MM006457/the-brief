@@ -2,6 +2,7 @@
 // The shell every page sits in: <head>, nav bar and footer.
 import "../styles/theme.css";
 import "../styles/global.css";
+import "../styles/xmas.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Ticker from "../components/Ticker.astro";
@@ -37,6 +38,13 @@ const fullTitle = title ? `${title} · The Brief` : "The Brief";
     />
     <!-- Apply the saved light/dark choice before the page paints, so it doesn't flash -->
     <script is:inline>
+      // Christmas theme: on from 1 to 26 December (UK time), off automatically from 27 December.
+      try {
+        const uk = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", month: "numeric", day: "numeric" }).formatToParts(new Date());
+        const m = +uk.find((p) => p.type === "month").value, d = +uk.find((p) => p.type === "day").value;
+        const force = new URLSearchParams(location.search).get("xmas");
+        if (force === "on" || (force !== "off" && m === 12 && d <= 26)) document.documentElement.classList.add("xmas");
+      } catch (e) {}
       try {
         const t = localStorage.getItem("brief-theme");
         if (t) document.documentElement.dataset.theme = t;
@@ -50,10 +58,80 @@ const fullTitle = title ? `${title} · The Brief` : "The Brief";
   <body>
     <Ticker />
     <Nav current={current} />
+    <div class="xmas-ribbon" role="note"><b>Season's Briefings</b> · Lock in, then log off. Good luck with your December applications.</div>
+    <div class="snow" aria-hidden="true"><i style="--x:0%;--s:4px;--d:11s;--w:-0.0s"></i><i style="--x:37%;--s:6px;--d:18s;--w:-3.1s"></i><i style="--x:74%;--s:5px;--d:16s;--w:-6.2s"></i><i style="--x:11%;--s:7px;--d:14s;--w:-9.3s"></i><i style="--x:48%;--s:3px;--d:12s;--w:-12.4s"></i><i style="--x:85%;--s:4px;--d:19s;--w:-1.5s"></i><i style="--x:22%;--s:6px;--d:17s;--w:-4.6s"></i><i style="--x:59%;--s:5px;--d:15s;--w:-7.7s"></i><i style="--x:96%;--s:7px;--d:13s;--w:-10.8s"></i><i style="--x:33%;--s:3px;--d:11s;--w:-13.9s"></i><i style="--x:70%;--s:4px;--d:18s;--w:-3.0s"></i><i style="--x:7%;--s:6px;--d:16s;--w:-6.1s"></i><i style="--x:44%;--s:5px;--d:14s;--w:-9.2s"></i><i style="--x:81%;--s:7px;--d:12s;--w:-12.3s"></i><i style="--x:18%;--s:3px;--d:19s;--w:-1.4s"></i><i style="--x:55%;--s:4px;--d:17s;--w:-4.5s"></i><i style="--x:92%;--s:6px;--d:15s;--w:-7.6s"></i><i style="--x:29%;--s:5px;--d:13s;--w:-10.7s"></i><i style="--x:66%;--s:7px;--d:11s;--w:-13.8s"></i><i style="--x:3%;--s:3px;--d:18s;--w:-2.9s"></i><i style="--x:40%;--s:4px;--d:16s;--w:-6.0s"></i><i style="--x:77%;--s:6px;--d:14s;--w:-9.1s"></i></div>
     <main>
       <slot />
     </main>
     <Footer />
+    <!-- Christmas snow flurry: once per visit, only while the Christmas theme is on.
+         A heavy flurry on opening that thins out into the gentle background snow. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        if (!root.classList.contains("xmas")) return;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        try { if (sessionStorage.getItem("brief-flurry")) return; sessionStorage.setItem("brief-flurry", "1"); } catch (e) {}
+        const c = document.createElement("canvas");
+        c.setAttribute("aria-hidden", "true");
+        c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60";
+        document.body.appendChild(c);
+        const ctx = c.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let W, H;
+        const size = () => { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+        size(); addEventListener("resize", size);
+        const light = getComputedStyle(root).colorScheme.indexOf("dark") === -1;
+        const total = W < 600 ? 140 : 260;
+        const flakes = [];
+        for (let i = 0; i < total; i++) {
+          const z = Math.random();                     // depth: bigger, faster flakes look closer
+          flakes.push({
+            x: Math.random() * W,
+            y: -Math.random() * H * 1.1 - 10,          // start above the screen, staggered
+            r: 1.5 + z * 4.5,
+            vy: 2.2 + z * 4.2,
+            sway: 0.6 + Math.random() * 1.6,
+            phase: Math.random() * Math.PI * 2,
+            crystal: z > 0.82,                          // a few proper snowflake shapes up close
+            spin: Math.random() * Math.PI,
+          });
+        }
+        const crystal = (r) => {
+          ctx.lineWidth = Math.max(1, r / 4); ctx.lineCap = "round";
+          for (let k = 0; k < 6; k++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r * 2);
+            ctx.moveTo(0, -r * 1.2); ctx.lineTo(r * 0.55, -r * 1.65);
+            ctx.moveTo(0, -r * 1.2); ctx.lineTo(-r * 0.55, -r * 1.65);
+            ctx.stroke();
+          }
+        };
+        const start = performance.now();
+        const tick = (t) => {
+          const age = t - start;
+          ctx.clearRect(0, 0, W, H);
+          const fade = age > 3800 ? Math.max(0, 1 - (age - 3800) / 1200) : 1;
+          ctx.fillStyle = "#ffffff"; ctx.strokeStyle = light ? "#dfe7f2" : "#ffffff";
+          ctx.shadowColor = light ? "rgba(40,60,100,.6)" : "rgba(60,70,90,.35)"; ctx.shadowBlur = light ? 5 : 3;
+          for (const f of flakes) {
+            f.y += f.vy;
+            f.x += Math.sin(age / 600 + f.phase) * f.sway * 0.6;
+            f.spin += 0.01;
+            if (f.y > H + 20) continue;
+            ctx.save();
+            ctx.globalAlpha = fade * (0.55 + f.r / 12);
+            ctx.translate(f.x, f.y);
+            if (f.crystal) { ctx.rotate(f.spin); crystal(f.r); }
+            else { ctx.beginPath(); ctx.arc(0, 0, f.r, 0, Math.PI * 2); ctx.fill(); }
+            ctx.restore();
+          }
+          if (age < 5000) requestAnimationFrame(tick);
+          else { removeEventListener("resize", size); c.remove(); }
+        };
+        requestAnimationFrame(tick);
+      })();
+    </script>
     <script>
       import "../scripts/motion";
     </script>

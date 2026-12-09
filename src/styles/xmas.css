@@ -1,0 +1,74 @@
+/* ==========================================================
+   CHRISTMAS THEME (temporary)
+   Switched on by a date check in src/layouts/Base.astro:
+   it adds class="xmas" to the page from 1 to 26 December (UK time)
+   and switches itself off on 27 December. Nothing to undo.
+   Preview any time with ?xmas=on, or hide it with ?xmas=off.
+   ========================================================== */
+
+html.xmas {
+  --accent: #b3122e;        /* cranberry */
+  --accent-soft: #fbe9ec;
+  --on-accent: #ffffff;
+  --band: #123d2e;          /* pine */
+  --band-ink: #f3f7f2;
+  --band-accent: #f2c66d;   /* gold */
+  --gold: #c9962a;
+}
+@media (prefers-color-scheme: dark) {
+  html.xmas:not([data-theme="light"]) {
+    --accent: #ff8597; --accent-soft: #3a1a22; --on-accent: #1a0d10;
+    --band: #0f2e23; --band-ink: #edf3ee; --band-accent: #f2c66d; --gold: #f2c66d;
+  }
+}
+html.xmas[data-theme="dark"] {
+  --accent: #ff8597; --accent-soft: #3a1a22; --on-accent: #1a0d10;
+  --band: #0f2e23; --band-ink: #edf3ee; --band-accent: #f2c66d; --gold: #f2c66d;
+}
+
+/* Gold full stop in the logo */
+html.xmas .logo em { color: var(--gold); }
+
+/* Festive ribbon under the nav */
+.xmas-ribbon { display: none; }
+html.xmas .xmas-ribbon {
+  display: block;
+  background: var(--band);
+  color: var(--band-ink);
+  text-align: center;
+  font: 500 13px/1.4 var(--f-body);
+  padding: 9px 16px;
+  border-bottom: 2px solid var(--band-accent);
+}
+html.xmas .xmas-ribbon b { color: var(--band-accent); font-weight: 600; }
+
+/* Gentle snowfall: decoration only, ignores clicks, off for reduced motion */
+.snow { display: none; }
+html.xmas .snow {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+html.xmas .snow i {
+  position: absolute;
+  top: -12px;
+  width: var(--s, 6px);
+  height: var(--s, 6px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(120, 120, 140, 0.45);
+  opacity: 0.85;
+  left: var(--x);
+  animation: brief-snow var(--d, 14s) linear var(--w, 0s) infinite;
+}
+@keyframes brief-snow {
+  0%   { transform: translate3d(0, -12px, 0); }
+  50%  { transform: translate3d(18px, 50vh, 0); }
+  100% { transform: translate3d(-6px, 104vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .snow { display: none; }
+}
